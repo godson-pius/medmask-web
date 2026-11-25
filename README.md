@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Medmask Web — Awareness Website
 
-## Getting Started
+> **"Anonymous healthcare for the questions you're afraid to ask."**
 
-First, run the development server:
+The official web awareness experience for **Medmask**, built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **Tailwind CSS v4**, and **TypeScript**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Highlights
+
+- **Full-Viewport Non-Scrolling Spatial UI**: Designed as a full-height, full-width interactive dashboard (`xl:h-screen xl:overflow-hidden`) on desktop with smooth in-place section transitions (**Overview**, **Privacy**, **Guides**, **Clinicians**) and responsive mobile/tablet adaptation.
+- **Medmask Brand Design System**: Styled in Medmask's official **Indigo (`#2A318A`)** and **Teal (`#0FA794` / `#12B5A6`)** with self-hosted **Urbanist** (`400`–`800`) via `next/font/local`.
+- **Light & Dark Themes**: Built-in navbar theme toggle switching seamlessly between the crisp `#F5F7FA` light canvas and the obsidian-slate `#0B1218` dark theme.
+- **3D Medical Centerpiece**: Translucent crystalline Medmask shield-and-heart render paired with floating glass callout chips, live privacy index sparkline, and asymmetric bento cards.
+- **Production SEO & Metadata**:
+  - Custom Medmask favicons (`app/icon.png`, `app/apple-icon.png`)
+  - Open Graph, Twitter cards, canonical URLs, and light/dark `viewport.themeColor`
+  - JSON-LD structured data (`MedicalOrganization` + `WebApplication`)
+  - Automatic `/robots.txt`, `/sitemap.xml`, and `/manifest.webmanifest`
+
+---
+
+## Project Structure
+
+```text
+web/
+├── app/
+│   ├── fonts/               # Self-hosted Urbanist .ttf weights (400-800)
+│   ├── globals.css          # Tailwind v4 + Urbanist theme & transitions
+│   ├── icon.png             # Branded Medmask favicon
+│   ├── apple-icon.png       # Apple touch icon
+│   ├── layout.tsx           # Root layout, SEO metadata, JSON-LD, font loading
+│   ├── manifest.ts          # PWA web app manifest
+│   ├── page.tsx             # Main awareness page entry
+│   ├── robots.ts            # Search engine crawl rules
+│   └── sitemap.ts           # XML sitemap
+├── components/
+│   └── MedmaskAwareness.tsx # Full-viewport multi-section spatial UI + dark mode
+└── public/
+    ├── medmask-3d-hero.jpg  # 3D translucent medical glass centerpiece
+    ├── medmask-spark.png    # Transparent 3D Medmask emblem
+    ├── hero-backdrop.jpg    # Dark architectural medical backdrop
+    └── logo.png             # Full Medmask logo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running Locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd web
 
-## Learn More
+# Install dependencies
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# Start development server
+npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Typecheck & lint
+npx tsc --noEmit
+npm run lint
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Production build
+npm run build
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) in your browser. Set `NEXT_PUBLIC_SITE_URL` in your environment when deploying to customize canonical, Open Graph, and sitemap URLs.
