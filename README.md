@@ -9,7 +9,7 @@ The official web awareness experience for **Medmask**, built with **Next.js 16 (
 ## Highlights
 
 - **Full-Viewport Non-Scrolling Spatial UI**: Designed as a full-height, full-width interactive dashboard (`xl:h-screen xl:overflow-hidden`) on desktop with smooth in-place section transitions (**Overview**, **Privacy**, **Guides**, **Clinicians**) and responsive mobile/tablet adaptation.
-- **Medmask Brand Design System**: Styled in Medmask's official **Indigo (`#2A318A`)** and **Teal (`#0FA794` / `#12B5A6`)** with self-hosted **Urbanist** (`400`–`800`) via `next/font/local`.
+- **Medmask Brand Design System**: Styled in Medmask's official **Indigo (`#2A318A`)** and **Teal (`#0FA794` / `#12B5A6`)** with **Urbanist** (`300`–`800`) via `next/font/google`.
 - **Light & Dark Themes**: Built-in navbar theme toggle switching seamlessly between the crisp `#F5F7FA` light canvas and the obsidian-slate `#0B1218` dark theme.
 - **3D Medical Centerpiece**: Translucent crystalline Medmask shield-and-heart render paired with floating glass callout chips, live privacy index sparkline, and asymmetric bento cards.
 - **Production SEO & Metadata**:
@@ -25,7 +25,6 @@ The official web awareness experience for **Medmask**, built with **Next.js 16 (
 ```text
 web/
 ├── app/
-│   ├── fonts/               # Self-hosted Urbanist .ttf weights (400-800)
 │   ├── globals.css          # Tailwind v4 + Urbanist theme & transitions
 │   ├── icon.png             # Branded Medmask favicon
 │   ├── apple-icon.png       # Apple touch icon

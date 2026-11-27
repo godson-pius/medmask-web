@@ -1,17 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Urbanist } from "next/font/google";
 import "./globals.css";
 
-const urbanist = localFont({
+const urbanist = Urbanist({
   variable: "--font-urbanist",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
-  src: [
-    { path: "./fonts/Urbanist_400Regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/Urbanist_500Medium.ttf", weight: "500", style: "normal" },
-    { path: "./fonts/Urbanist_600SemiBold.ttf", weight: "600", style: "normal" },
-    { path: "./fonts/Urbanist_700Bold.ttf", weight: "700", style: "normal" },
-    { path: "./fonts/Urbanist_800ExtraBold.ttf", weight: "800", style: "normal" },
-  ],
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://medmask.health";
@@ -129,7 +124,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className={`${urbanist.className} min-h-full flex flex-col font-sans`}>
+        {children}
+      </body>
     </html>
   );
 }
